@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Te ensino a usar Medicações – Saudebemfacil</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --mint:    #8ECFC4;
+  --mint-m:  #4DA898;
+  --mint-d:  #2A7A6E;
+  --red:     #E84040;
+  --red-d:   #B82020;
+  --bg:      #070E0C;
+  --bg2:     #0C1A17;
+  --bg3:     #0F2420;
+  --white:   #F4FDFB;
+  --muted:   rgba(244,253,251,0.45);
+  --border:  rgba(142,207,196,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;cursor:default;}
+
+/* ─── NOISE TEXTURE overlay ─────────────────────────────────────── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.55;
+}
+
+/* ─── TOP RIBBON ─────────────────────────────────────────────────── */
+.ribbon{
+  position:relative;z-index:10;
+  background:var(--red);
+  text-align:center;padding:9px 16px;
+  font-size:12.5px;font-weight:700;letter-spacing:0.04em;
+}
+.ribbon em{
+  background:rgba(0,0,0,0.22);border-radius:4px;
+  padding:1px 8px;font-style:normal;margin-left:6px;
+}
+
+/* ─── HERO ───────────────────────────────────────────────────────── */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:48px;
+  padding:64px 7vw 72px;
+  background:
+    radial-gradient(ellipse 70% 70% at 70% 35%, rgba(77,168,152,0.13) 0%,transparent 68%),
+    radial-gradient(ellipse 45% 45% at 5% 85%,  rgba(232,64,64,0.08)  0%,transparent 60%),
+    var(--bg);
+  overflow:hidden;
+}
+/* diagonal line accent */
+.hero::after{
+  content:'';position:absolute;
+  top:-60px;right:calc(50% - 1px);
+  width:1px;height:140%;
+  background:linear-gradient(to bottom,transparent,rgba(142,207,196,0.15) 30%,rgba(142,207,196,0.08) 70%,transparent);
+  pointer-events:none;
+}
+
+.hero-left{position:relative;z-index:2;}
+
+.label-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(232,64,64,0.12);
+  border:1px solid rgba(232,64,64,0.3);
+  border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--red);margin-bottom:20px;
+  animation:up 0.55s ease both;
+}
+.label-pill::before{content:'🔥';}
+
+.eyebrow{
+  font-size:clamp(14px,1.8vw,18px);font-weight:500;
+  color:var(--mint-m);letter-spacing:0.03em;
+  margin-bottom:6px;
+  animation:up 0.55s 0.08s ease both;
+}
+
+h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(58px,8vw,100px);
+  line-height:0.90;letter-spacing:0.015em;
+  margin-bottom:20px;
+  animation:up 0.55s 0.14s ease both;
+}
+h1 .r{color:var(--red);}
+h1 .m{color:var(--mint);}
+
+.hero-sub{
+  font-size:clamp(15px,1.7vw,18px);font-weight:400;
+  color:var(--muted);line-height:1.7;
+  max-width:440px;margin-bottom:34px;
+  animation:up 0.55s 0.20s ease both;
+}
+.hero-sub strong{color:var(--white);font-weight:700;}
+
+/* Price block */
+.price-hero{
+  display:inline-block;
+  background:rgba(232,64,64,0.07);
+  border:1px solid rgba(232,64,64,0.22);
+  border-radius:16px;padding:18px 24px;
+  margin-bottom:26px;
+  animation:up 0.55s 0.26s ease both;
+}
+.price-was{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:1px;}
+.price-was s{letter-spacing:0.01em;}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.price-now{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,7vw,74px);
+  color:var(--white);line-height:1;
+}
+.price-now sup{font-size:28px;vertical-align:super;color:rgba(255,255,255,0.45);}
+.badge-off{
+  background:var(--red);color:white;
+  font-size:10.5px;font-weight:900;letter-spacing:0.08em;
+  padding:4px 10px;border-radius:100px;align-self:center;
+}
+.price-note{font-size:12px;color:rgba(255,255,255,0.35);margin-top:5px;}
+
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--red),var(--red-d));
+  color:white;font-family:'DM Sans',sans-serif;
+  font-size:16px;font-weight:700;
+  padding:17px 34px;border-radius:13px;
+  text-decoration:none;letter-spacing:0.01em;
+  box-shadow:0 8px 32px rgba(232,64,64,0.42);
+  transition:transform 0.2s,box-shadow 0.2s;
+  border:none;cursor:pointer;
+  animation:up 0.55s 0.32s ease both;
+}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(232,64,64,0.58);}
+
+.trust{
+  display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;
+  animation:up 0.55s 0.38s ease both;
+}
+.trust-i{font-size:12px;color:rgba(255,255,255,0.38);display:flex;align-items:center;gap:5px;}
+.trust-i b{color:var(--mint-m);}
+
+/* ─── BOOK MOCKUP ────────────────────────────────────────────────── */
+.hero-right{
+  position:relative;z-index:2;
+  display:flex;justify-content:center;align-items:center;
+  animation:up 0.65s 0.18s ease both;
+}
+.book-outer{position:relative;}
+
+.book{
+  width:min(290px,38vw);aspect-ratio:3/4;
+  background:linear-gradient(140deg,#7EC8BC 0%,#3A8878 100%);
+  border-radius:8px 18px 18px 8px;
+  box-shadow:
+    -10px 12px 0 rgba(0,0,0,0.5),
+    0 30px 80px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:26px 18px;position:relative;overflow:hidden;
+  transform:perspective(900px) rotateY(-6deg) rotateX(1.5deg);
+  transition:transform 0.5s ease;
+}
+.book:hover{transform:perspective(900px) rotateY(0) rotateX(0);}
+.book::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:50%;
+  background:rgba(255,255,255,0.08);pointer-events:none;
+}
+.book::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:8px;
+  background:rgba(0,0,0,0.25);
+}
+
+.floatpills{position:absolute;inset:0;pointer-events:none;}
+.fp{
+  position:absolute;font-size:clamp(14px,2.5vw,22px);
+  opacity:0.4;animation:floatpill linear infinite;
+}
+@keyframes floatpill{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-9px) rotate(14deg);}}
+
+.b-pre{font-size:clamp(7px,1.2vw,11px);font-weight:700;color:rgba(255,255,255,0.82);text-decoration:underline;text-align:center;position:relative;z-index:1;}
+.b-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,5vw,56px);color:var(--red);line-height:1;text-align:center;position:relative;z-index:1;text-shadow:2px 2px 0 rgba(0,0,0,0.3);}
+.b-sub{font-size:clamp(6px,1vw,9px);font-weight:700;color:#193028;text-align:center;line-height:1.5;position:relative;z-index:1;}
+.b-cta{font-family:'Bebas Neue',sans-serif;font-size:clamp(13px,2vw,20px);color:var(--red);text-align:center;position:relative;z-index:1;margin-top:2px;}
+.b-brand{font-size:clamp(6px,0.9vw,9px);font-weight:700;color:rgba(255,255,255,0.6);position:absolute;bottom:10px;z-index:1;}
+
+.spin-badge{
+  position:absolute;top:-16px;right:-16px;
+  width:64px;height:64px;border-radius:50%;
+  background:var(--red);color:white;
+  font-family:'Bebas Neue',sans-serif;font-size:10.5px;line-height:1.2;
+  display:grid;place-items:center;text-align:center;
+  box-shadow:0 4px 18px rgba(232,64,64,0.55);
+  animation:spin 9s linear infinite;z-index:10;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ─── STATS BAR ──────────────────────────────────────────────────── */
+.statsbar{
+  position:relative;z-index:1;
+  background:var(--mint-d);
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:clamp(18px,4vw,70px);padding:20px 6vw;
+}
+.stat{text-align:center;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:white;letter-spacing:0.04em;display:block;}
+.stat-l{font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.65);letter-spacing:0.06em;text-transform:uppercase;}
+
+/* ─── SECTION HELPERS ────────────────────────────────────────────── */
+section{position:relative;z-index:1;padding:82px 7vw;}
+.s-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--mint-m);margin-bottom:10px;}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5vw,60px);line-height:1;margin-bottom:12px;}
+.s-body{font-size:15px;color:var(--muted);line-height:1.75;max-width:520px;}
+.r{color:var(--red);}
+
+/* ─── TOPICS ─────────────────────────────────────────────────────── */
+.topics-sec{background:var(--bg2);}
+.tgrid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:8px;margin-top:40px;
+}
+.tp{
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px;padding:10px 14px;
+  font-size:13px;font-weight:500;color:rgba(255,255,255,0.65);
+  display:flex;align-items:center;gap:8px;
+  transition:all 0.18s;
+}
+.tp:hover{background:rgba(142,207,196,0.07);border-color:var(--mint-m);color:var(--white);}
+.tp-n{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--mint-m);min-width:20px;}
+
+/* ─── TESTIMONIALS ───────────────────────────────────────────────── */
+.testi-sec{
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(142,207,196,0.06) 0%,transparent 70%),
+    var(--bg3);
+  text-align:center;
+}
+.tgrid2{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:18px;margin-top:50px;text-align:left;
+}
+.tcard{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  border-radius:18px;padding:28px 24px;
+  position:relative;overflow:hidden;
+  transition:transform 0.2s,border-color 0.2s;
+}
+.tcard:hover{transform:translateY(-4px);border-color:rgba(142,207,196,0.25);}
+.tcard::before{
+  content:'\201C';
+  position:absolute;top:12px;left:18px;
+  font-family:'Bebas Neue',sans-serif;font-size:68px;
+  color:var(--mint-m);opacity:0.18;line-height:1;
+}
+.stars{color:#F5C410;font-size:13px;letter-spacing:2px;margin-bottom:12px;}
+.ttext{
+  font-size:14px;color:rgba(255,255,255,0.72);
+  line-height:1.75;margin-bottom:20px;
+  font-style:italic;position:relative;z-index:1;
+}
+.tauthor{display:flex;align-items:center;gap:12px;}
+.tavatar{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--mint-m),var(--mint-d));
+  display:grid;place-items:center;
+  font-family:'Bebas Neue',sans-serif;font-size:17px;color:white;
+}
+.tname{font-weight:700;font-size:14px;}
+
+/* ─── URGENCY ────────────────────────────────────────────────────── */
+.urgency{
+  position:relative;z-index:1;
+  background:linear-gradient(90deg,var(--red-d),var(--red),#F06060,var(--red),var(--red-d));
+  padding:22px 6vw;text-align:center;
+}
+.urgency p{font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,3vw,30px);letter-spacing:0.05em;}
+.urgency small{font-size:12.5px;opacity:0.72;display:block;margin-top:3px;font-weight:500;}
+
+/* ─── OFFER ──────────────────────────────────────────────────────── */
+.offer-sec{
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 50%, rgba(232,64,64,0.06) 0%,transparent 70%),
+    var(--bg2);
+  text-align:center;
+}
+.ocard{
+  max-width:500px;margin:48px auto 0;
+  background:rgba(255,255,255,0.022);
+  border:2px solid rgba(232,64,64,0.28);
+  border-radius:24px;padding:44px 38px;
+  position:relative;overflow:hidden;
+}
+.ocard::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(232,64,64,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.otag{
+  position:absolute;top:20px;right:20px;
+  background:var(--red);color:white;
+  font-size:9px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;
+  padding:4px 12px;border-radius:100px;
+}
+.oname{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--mint);letter-spacing:0.08em;margin-bottom:5px;}
+.odesc{font-size:13px;color:var(--muted);margin-bottom:28px;}
+
+.pricebox{
+  background:rgba(0,0,0,0.22);border-radius:14px;padding:22px;
+  margin-bottom:22px;border:1px solid rgba(232,64,64,0.14);
+}
+.pfrom{font-size:12.5px;color:rgba(255,255,255,0.28);margin-bottom:2px;}
+.pfrom s{letter-spacing:0.01em;}
+.phigh{display:flex;align-items:baseline;justify-content:center;gap:4px;}
+.pcurr{font-family:'Bebas Neue',sans-serif;font-size:78px;color:var(--white);line-height:1;}
+.pcurr sup{font-size:30px;vertical-align:super;color:rgba(255,255,255,0.42);}
+.pperiod{font-size:13px;color:rgba(255,255,255,0.3);margin-top:5px;}
+.savepill{
+  display:inline-block;
+  background:var(--red);color:white;
+  font-size:11.5px;font-weight:900;letter-spacing:0.05em;
+  padding:5px 14px;border-radius:100px;margin-top:10px;
+}
+
+.countdown-box{
+  background:rgba(232,64,64,0.07);
+  border:1px dashed rgba(232,64,64,0.28);
+  border-radius:10px;padding:13px;margin-bottom:22px;
+  font-size:13px;color:var(--muted);
+}
+.countdown-box strong{color:var(--red);}
+.timer{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);letter-spacing:0.1em;display:block;margin-top:3px;}
+
+.olist{list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.olist li{font-size:14px;font-weight:500;color:rgba(255,255,255,0.82);display:flex;align-items:center;gap:9px;}
+.olist li::before{
+  content:'✓';width:19px;height:19px;
+  background:var(--mint-m);border-radius:50%;
+  display:grid;place-items:center;font-size:10px;flex-shrink:0;
+}
+
+.btn-kiwify{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--red),var(--red-d));
+  color:white;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;
+  padding:20px;border-radius:13px;
+  text-decoration:none;text-align:center;letter-spacing:0.01em;
+  box-shadow:0 8px 30px rgba(232,64,64,0.42);
+  transition:transform 0.2s,box-shadow 0.2s;
+  border:none;cursor:pointer;margin-bottom:14px;
+}
+.btn-kiwify:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(232,64,64,0.62);}
+
+.secure-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,0.32);}
+.secure-row span{display:flex;align-items:center;gap:5px;}
+.secure-row b{color:var(--mint-m);}
+
+/* ─── FINAL CTA ──────────────────────────────────────────────────── */
+.finalcta{
+  background:linear-gradient(160deg,var(--bg),var(--bg3));
+  text-align:center;padding:96px 7vw;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────── */
+footer{
+  position:relative;z-index:1;
+  background:#040A08;border-top:1px solid rgba(255,255,255,0.04);
+  padding:24px 7vw;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.fbrand{font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--mint);letter-spacing:0.05em;}
+footer p{font-size:11px;color:rgba(255,255,255,0.22);}
+
+/* ─── STICKY ─────────────────────────────────────────────────────── */
+.sticky{
+  position:fixed;bottom:0;left:0;right:0;z-index:999;
+  background:rgba(7,14,12,0.94);backdrop-filter:blur(18px);
+  border-top:1px solid rgba(232,64,64,0.2);
+  padding:13px 6vw;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  transform:translateY(110%);transition:transform 0.4s ease;
+}
+.sticky.show{transform:translateY(0);}
+.sinfo p{font-size:11.5px;color:var(--muted);}
+.sinfo strong{font-size:15px;color:var(--white);font-weight:700;}
+.btnsticky{
+  background:var(--red);color:white;
+  font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:700;
+  padding:12px 26px;border-radius:10px;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 4px 20px rgba(232,64,64,0.38);
+  transition:transform 0.2s;
+}
+.btnsticky:hover{transform:translateY(-2px);}
+
+/* ─── REVEAL ANIMATION ───────────────────────────────────────────── */
+@keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:780px){
+  .hero{grid-template-columns:1fr;padding:48px 5vw 60px;text-align:center;}
+  .hero-right{order:-1;}
+  .book{width:180px;}
+  .trust{justify-content:center;}
+  .price-hero{display:block;}
+  footer{justify-content:center;text-align:center;}
+  .sinfo{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP RIBBON -->
+<div class="ribbon">🔥 Promoção de lançamento · De R$ 35,99 por <em>R$ 12,99</em> — oferta limitada!</div>
+
+<!-- ══════════════════════════════════════════ HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="label-pill">Oferta especial de lançamento</div>
+    <p class="eyebrow">Te ensino a usar</p>
+    <h1>
+      <span class="r">MEDICAÇÕES</span><br>
+      <span class="m">SEM</span> IR AO<br>MÉDICO
+    </h1>
+    <p class="hero-sub">
+      Resolva <strong>30 das queixas mais comuns</strong> com medicações sem prescrição — posologia clara, segura e prática para o dia a dia.
+    </p>
+
+    <div class="price-hero">
+      <p class="price-was">De: <s>R$ 35,99</s></p>
+      <div class="price-row">
+        <p class="price-now"><sup>R$</sup>12<sup>,99</sup></p>
+        <span class="badge-off">-64% OFF</span>
+      </div>
+      <p class="price-note">Pagamento único · Acesso imediato via Kiwify</p>
+    </div>
+
+    <a href="https://pay.kiwify.com.br/YqCfQpf" class="btn-hero">✅ Quero garantir por R$ 12,99 →</a>
+
+    <div class="trust">
+      <span class="trust-i">🔒 Pagamento <b>seguro</b></span>
+      <span class="trust-i">⚡ Acesso <b>imediato</b></span>
+      <span class="trust-i">↩️ <b>7 dias</b> de garantia</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="book-outer">
+      <div class="book">
+        <div class="floatpills">
+          <span class="fp" style="top:7%;left:5%;animation-duration:4.1s;">💊</span>
+          <span class="fp" style="top:5%;right:7%;animation-duration:5.2s;animation-delay:-1s;">💉</span>
+          <span class="fp" style="bottom:20%;left:3%;animation-duration:5.8s;animation-delay:-2s;">🩺</span>
+          <span class="fp" style="bottom:15%;right:5%;animation-duration:4.6s;animation-delay:-0.5s;">💊</span>
+          <span class="fp" style="top:42%;left:1%;animation-duration:6.5s;animation-delay:-3s;">🔵</span>
+          <span class="fp" style="top:40%;right:1%;animation-duration:5.3s;animation-delay:-1.5s;">🟡</span>
+        </div>
+        <p class="b-pre">Te ensino a usar</p>
+        <h2 class="b-title">MEDICAÇÕES</h2>
+        <p class="b-sub">sem prescrição médica,<br>que podem sanar;<br>30 das 40 queixas mais comuns</p>
+        <p class="b-cta">SEM IR AO MÉDICO.</p>
+        <p class="b-brand">Saudebemfacil©</p>
+      </div>
+      <div class="spin-badge">E-BOOK<br>DIGITAL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ STATS -->
+<div class="statsbar">
+  <div class="stat"><span class="stat-n">30</span><span class="stat-l">Condições abordadas</span></div>
+  <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Digital e imediato</span></div>
+  <div class="stat"><span class="stat-n">⭐ 4.9</span><span class="stat-l">Avaliação média</span></div>
+  <div class="stat"><span class="stat-n">7 dias</span><span class="stat-l">Garantia total</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════ TÓPICOS -->
+<section class="topics-sec">
+  <div class="reveal" style="text-align:center;">
+    <p class="s-label">Conteúdo completo</p>
+    <h2 class="s-title">30 condições dentro do <span class="r">guia</span></h2>
+    <p class="s-body" style="margin:0 auto;">Cada uma com definição · tratamento completo · o que evitar · quando procurar médico.</p>
+  </div>
+  <div class="tgrid reveal">
+    <div class="tp"><span class="tp-n">01</span>Febre</div>
+    <div class="tp"><span class="tp-n">02</span>Dor muscular pós-academia</div>
+    <div class="tp"><span class="tp-n">03</span>Refluxo gastroesofágico</div>
+    <div class="tp"><span class="tp-n">04</span>Gastrite</div>
+    <div class="tp"><span class="tp-n">05</span>Constipação</div>
+    <div class="tp"><span class="tp-n">06</span>Gases / Distensão abdominal</div>
+    <div class="tp"><span class="tp-n">07</span>Náuseas leves</div>
+    <div class="tp"><span class="tp-n">08</span>Diarreia aguda</div>
+    <div class="tp"><span class="tp-n">09</span>Hemorroidas leves</div>
+    <div class="tp"><span class="tp-n">10</span>Falta de apetite</div>
+    <div class="tp"><span class="tp-n">11</span>Aumento de apetite</div>
+    <div class="tp"><span class="tp-n">12</span>Cefaleias</div>
+    <div class="tp"><span class="tp-n">13</span>Cervicalgia</div>
+    <div class="tp"><span class="tp-n">14</span>Rinite alérgica</div>
+    <div class="tp"><span class="tp-n">15</span>Congestão nasal</div>
+    <div class="tp"><span class="tp-n">16</span>Tosse seca</div>
+    <div class="tp"><span class="tp-n">17</span>Tosse secretiva</div>
+    <div class="tp"><span class="tp-n">18</span>Calvície</div>
+    <div class="tp"><span class="tp-n">19</span>Micose de unha</div>
+    <div class="tp"><span class="tp-n">20</span>Coceira / Prurido</div>
+    <div class="tp"><span class="tp-n">21</span>Pitiríase versicolor</div>
+    <div class="tp"><span class="tp-n">22</span>Queimaduras leves</div>
+    <div class="tp"><span class="tp-n">23</span>Aftas recorrentes</div>
+    <div class="tp"><span class="tp-n">24</span>Acne leve</div>
+    <div class="tp"><span class="tp-n">25</span>Cólica menstrual</div>
+    <div class="tp"><span class="tp-n">26</span>Candidíase vaginal</div>
+    <div class="tp"><span class="tp-n">27</span>Contraceptivo de emergência</div>
+    <div class="tp"><span class="tp-n">28</span>Estresse muscular</div>
+    <div class="tp"><span class="tp-n">29</span>Inchaço nas pernas</div>
+    <div class="tp"><span class="tp-n">30</span>Torção de tornozelo</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ DEPOIMENTOS -->
+<section class="testi-sec">
+  <div class="reveal">
+    <p class="s-label">O que dizem</p>
+    <h2 class="s-title">Quem comprou <span class="r">aprovou</span></h2>
+  </div>
+  <div class="tgrid2">
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p class="ttext">Esse guia mudou minha relação com a farmácia. Antes eu comprava remédio errado o tempo todo. Agora sei exatamente o que usar e quanto tomar. Recomendo demais!</p>
+      <div class="tauthor">
+        <div class="tavatar">M</div>
+        <div><p class="tname">Mariana R.</p></div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p class="ttext">Simples, direto e organizado. Em menos de 1 minuto já achei o que precisava para tratar minha tosse. Valeu muito mais do que o preço.</p>
+      <div class="tauthor">
+        <div class="tavatar">F</div>
+        <div><p class="tname">Felipe A.</p></div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p class="ttext">Fiquei surpresa com a qualidade. O layout é incrível, os alertas de quando procurar médico são muito úteis. Já indiquei pra toda minha família!</p>
+      <div class="tauthor">
+        <div class="tavatar">J</div>
+        <div><p class="tname">Juliana C.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ URGÊNCIA -->
+<div class="urgency">
+  <p>⏳ Oferta de lançamento — preço pode subir a qualquer momento</p>
+  <small>Garanta agora por R$ 12,99 antes que suba para R$ 35,99</small>
+</div>
+
+<!-- ══════════════════════════════════════════ OFERTA -->
+<section class="offer-sec" id="oferta">
+  <div class="reveal">
+    <p class="s-label">Oferta exclusiva</p>
+    <h2 class="s-title">Garanta o seu <span class="r">agora</span></h2>
+    <p class="s-body" style="margin:0 auto;">Acesso imediato após o pagamento. Disponível 24h no celular ou computador.</p>
+  </div>
+
+  <div class="ocard reveal">
+    <div class="otag">MAIS VENDIDO</div>
+    <p class="oname">Guia Completo — Edição Digital</p>
+    <p class="odesc">PDF em alta qualidade · Acesso vitalício · Via Kiwify</p>
+
+    <div class="pricebox">
+      <p class="pfrom">De: <s>R$ 35,99</s></p>
+      <div class="phigh"><p class="pcurr"><sup>R$</sup>12<sup style="font-size:32px;">,99</sup></p></div>
+      <p class="pperiod">Pagamento único · Sem mensalidade</p>
+      <span class="savepill">🔥 Você economiza R$ 23,00</span>
+    </div>
+
+    <div class="countdown-box">
+      ⏳ Esta oferta expira em: <span class="timer" id="timer">00:00:00</span>
+    </div>
+
+    <ul class="olist">
+      <li>30 condições com tratamento completo</li>
+      <li>Posologia detalhada por condição</li>
+      <li>Sinais de alerta para cada situação</li>
+      <li>PDF em alta resolução (imprimível)</li>
+      <li>Acesso imediato após pagamento</li>
+      <li>Funciona no celular, tablet e PC</li>
+    </ul>
+
+    <a href="https://pay.kiwify.com.br/YqCfQpf" class="btn-kiwify">✅ Comprar agora por R$ 12,99 via Kiwify →</a>
+
+    <div class="secure-row">
+      <span>🔒 Pagamento <b>100% seguro</b></span>
+      <span>↩️ <b>7 dias</b> de garantia</span>
+      <span>⚡ Acesso <b>imediato</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FINAL CTA -->
+<section class="finalcta">
+  <div class="reveal">
+    <p class="s-label">Não deixe para depois</p>
+    <h2 class="s-title" style="font-size:clamp(38px,6vw,66px);">Na próxima vez que precisar,<br>você vai querer ter esse <span class="r">guia</span></h2>
+    <p style="color:var(--muted);font-size:15px;margin:16px auto 40px;max-width:440px;line-height:1.75;">
+      Material desenvolvido com base em conhecimento técnico e prática clínica. Decisões mais seguras no seu dia a dia.
+    </p>
+    <a href="https://pay.kiwify.com.br/YqCfQpf" class="btn-hero" style="margin:0 auto;">🔥 Garantir por R$ 12,99 agora →</a>
+    <p style="font-size:11.5px;color:rgba(255,255,255,0.22);margin-top:18px;">Este material tem caráter exclusivamente informativo e educacional.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FOOTER -->
+<footer>
+  <p class="fbrand">Saudebemfacil©</p>
+  <p>As informações não substituem avaliação médica profissional.</p>
+  <p>© 2025 Saudebemfacil · Todos os direitos reservados</p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky" id="sticky">
+  <div class="sinfo">
+    <p>Oferta de lançamento</p>
+    <strong>Guia Completo — R$ 12,99 <s style="opacity:.45;font-size:12px;">R$ 35,99</s></strong>
+  </div>
+  <a href="https://pay.kiwify.com.br/YqCfQpf" class="btnsticky">🔥 Garantir agora →</a>
+</div>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 75);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.10 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Sticky bar
+const sticky = document.getElementById('sticky');
+window.addEventListener('scroll', () => {
+  sticky.classList.toggle('show', window.scrollY > 480);
+});
+
+// Countdown (resets midnight)
+function tick() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(23, 59, 59, 0);
+  const d = end - now;
+  const h = String(Math.floor(d / 3600000)).padStart(2, '0');
+  const m = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
+  const s = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
+  document.getElementById('timer').textContent = `${h}:${m}:${s}`;
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
